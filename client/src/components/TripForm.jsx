@@ -6,13 +6,14 @@ function TripForm({
   editingTrip,
 }) {
   const [formData, setFormData] = useState({
-    title: "",
-    destination: "",
-    startDate: "",
-    endDate: "",
-    budget: "",
-    notes: "",
-  });
+  title: "",
+  destination: "",
+  startDate: "",
+  endDate: "",
+  budget: "",
+  description: "",
+  rating: 1,
+});
 
   useEffect(() => {
   if (editingTrip) {
@@ -22,7 +23,8 @@ function TripForm({
       startDate: editingTrip.startDate.split("T")[0],
       endDate: editingTrip.endDate.split("T")[0],
       budget: editingTrip.budget,
-      notes: editingTrip.notes,
+      description: editingTrip.description || "",
+      rating: editingTrip.rating || 1,
     });
   }
 }, [editingTrip]);
@@ -44,14 +46,15 @@ function TripForm({
     onAddTrip(formData);
   }
 
-  setFormData({
-    title: "",
-    destination: "",
-    startDate: "",
-    endDate: "",
-    budget: "",
-    notes: "",
-  });
+ setFormData({
+  title: "",
+  destination: "",
+  startDate: "",
+  endDate: "",
+  budget: "",
+  description: "",
+  rating: 1,
+});
 };
   return (
     <div
@@ -121,12 +124,28 @@ function TripForm({
         <br /><br />
 
         <textarea
-          name="notes"
-          placeholder="Notes"
-          value={formData.notes}
-          onChange={handleChange}
-          rows="4"
-        />
+  name="description"
+  placeholder="Trip Description"
+  value={formData.description}
+  onChange={handleChange}
+  rows="4"
+  required
+/>
+
+<br /><br />
+
+<select
+  name="rating"
+  value={formData.rating}
+  onChange={handleChange}
+  required
+>
+  <option value="1">⭐ 1</option>
+  <option value="2">⭐⭐ 2</option>
+  <option value="3">⭐⭐⭐ 3</option>
+  <option value="4">⭐⭐⭐⭐ 4</option>
+  <option value="5">⭐⭐⭐⭐⭐ 5</option>
+</select>
 
         <br /><br />
 

@@ -50,7 +50,7 @@ const totalBudget = trips.reduce(
 const totalDestinations = new Set(
   trips.map((trip) => trip.destination)
 ).size;
-  console.log("Token:", token);
+  //console.log("Token:", token);
   const handleDeleteTrip = async (id) => {
   const confirmDelete = window.confirm(
     "Are you sure you want to delete this trip?"
@@ -288,8 +288,12 @@ const handleUpdateTrip = async (tripData) => {
                   {new Date(trip.endDate).toLocaleDateString()}
                 </p>
 
-                <p>
-                  <strong>📝 Notes:</strong> {trip.notes}
+               <p>
+                 <strong>📝 Description:</strong> {trip.description}
+               </p>
+
+               <p>
+                 <strong>⭐ Rating:</strong> {trip.rating}/5
                 </p>
 
                 <div

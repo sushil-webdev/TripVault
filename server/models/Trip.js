@@ -31,14 +31,21 @@ const tripSchema = new mongoose.Schema(
     },
 
     budget: {
-      type: Number,
-      default: 0,
-    },
+  type: Number,
+  default: 0,
+},
 
-    notes: {
-      type: String,
-      default: "",
-    },
+description: {
+  type: String,
+  default: "",
+},
+
+rating: {
+  type: Number,
+  min: 1,
+  max: 5,
+  default: 1,
+},
   },
   {
     timestamps: true,

@@ -3,17 +3,26 @@ const Trip = require("../models/Trip");
 // Add New Trip
 exports.addTrip = async (req, res) => {
   try {
-    const { title, destination, startDate, endDate, budget, notes } = req.body;
+    const {
+  title,
+  destination,
+  startDate,
+  endDate,
+  budget,
+  description,
+  rating,
+} = req.body;
 
     const newTrip = new Trip({
-      user: req.user.id,
-      title,
-      destination,
-      startDate,
-      endDate,
-      budget,
-      notes,
-    });
+  user: req.user.id,
+  title,
+  destination,
+  startDate,
+  endDate,
+  budget,
+  description,
+  rating,
+});
 
     await newTrip.save();
 
