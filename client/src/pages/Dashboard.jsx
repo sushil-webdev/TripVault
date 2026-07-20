@@ -5,7 +5,9 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import TripForm from "../components/TripForm";
 import api from "../services/api";
- 
+import { FaHeart, FaRegHeart } from "react-icons/fa";
+import BudgetChart from "../components/BudgetChart";
+import TripChart from "../components/TripChart";
  
 
 function Dashboard() {
@@ -21,21 +23,22 @@ function Dashboard() {
 
   const [loading, setLoading] = useState(false);
 
-const handleAddTrip = async (tripData) => {
+const handleAddTrip = async (formData) => {
   try {
-    const response = await api.post("/trips", tripData, {
+    const response = await api.post("/trips", formData, {
       headers: {
         Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
       },
     });
 
-    setTrips([...trips, response.data.trip]);
+    await fetchTrips();
     setShowForm(false);
 
     toast.success("Trip Added Successfully");
   } catch (error) {
     console.log(error);
-   toast.error("Failed to add trip");
+    toast.error("Failed to add trip");
   }
 };
 
@@ -56,6 +59,8 @@ const totalDestinations = new Set(
     "Are you sure you want to delete this trip?"
   );
 
+  
+
   if (!confirmDelete) return;
 
   try {
@@ -65,12 +70,31 @@ const totalDestinations = new Set(
       },
     });
 
-    setTrips(trips.filter((trip) => trip._id !== id));
+    await fetchTrips();
 
     toast.success("Trip Deleted Successfully");
   } catch (error) {
     console.log(error);
   toast.error("Failed to delete trip");
+  }
+};
+
+const handleFavorite = async (id) => {
+  try {
+    await api.patch(
+      `/trips/favorite/${id}`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    await fetchTrips();
+  } catch (error) {
+    console.log(error);
+    toast.error("Failed to update favorite");
   }
 };
 
@@ -85,19 +109,14 @@ const handleUpdateTrip = async (tripData) => {
       `/trips/${editingTrip._id}`,
       tripData,
       {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+       headers: {
+  Authorization: `Bearer ${token}`,
+  "Content-Type": "multipart/form-data",
+},
       }
     );
 
-    setTrips(
-      trips.map((trip) =>
-        trip._id === editingTrip._id
-          ? response.data.trip
-          : trip
-      )
-    );
+    await fetchTrips();
 
     setEditingTrip(null);
     setShowForm(false);
@@ -117,15 +136,24 @@ const handleUpdateTrip = async (tripData) => {
           Authorization: `Bearer ${token}`,
         },
       });
+       console.log(JSON.stringify(response.data, null, 2));
+      
+      console.log(response.data);
+      
+      console.log("API Response:", response.data);
+setTrips([...response.data]);
 
-      setTrips(response.data);
+     console.log("After Set:", response.data);
+
       setLoading(false);
+
     } catch (error) {
       console.log(error);
      toast.error("Failed to load trips");
      setLoading(false);
     }
   };
+ 
 
   useEffect(() => {
     if (!token) {
@@ -179,12 +207,28 @@ const handleUpdateTrip = async (tripData) => {
         </div>
 
                {showForm && (
-                  <TripForm
-                     onAddTrip={handleAddTrip}
-                     onUpdateTrip={handleUpdateTrip}
-                     editingTrip={editingTrip}
-                    />
-                    )}
+  <div className="modal-overlay">
+    <div className="modal-content">
+
+      <button
+        className="close-btn"
+        onClick={() => {
+          setShowForm(false);
+          setEditingTrip(null);
+        }}
+      >
+        ✖
+      </button>
+
+      <TripForm
+        onAddTrip={handleAddTrip}
+        onUpdateTrip={handleUpdateTrip}
+        editingTrip={editingTrip}
+      />
+
+    </div>
+  </div>
+)}
 
                     <div
   style={{
@@ -233,6 +277,10 @@ const handleUpdateTrip = async (tripData) => {
     <h1>{totalDestinations}</h1>
   </div>
 </div>
+<BudgetChart trips={trips} />
+
+
+<TripChart trips={trips} />
 
         {trips.length === 0 ? (
           <div
@@ -267,8 +315,25 @@ const handleUpdateTrip = async (tripData) => {
   key={trip._id}
   className="trip-card"
 >
+
+   
     
                 <h2>{trip.title}</h2>
+
+                {trip.image && (
+  <img
+    src={trip.image}
+    alt={trip.title}
+    className="trip-image"
+    style={{
+      width: "100%",
+      height: "220px",
+      objectFit: "cover",
+      borderRadius: "10px",
+      marginBottom: "15px",
+    }}
+  />
+)}
 
                 <p>
                   <strong>📍 Destination:</strong> {trip.destination}
@@ -293,8 +358,11 @@ const handleUpdateTrip = async (tripData) => {
                </p>
 
                <p>
-                 <strong>⭐ Rating:</strong> {trip.rating}/5
-                </p>
+                 
+  <strong>⭐ Rating:</strong>{" "}
+  {"⭐".repeat(Number(trip.rating))}
+</p>
+                
 
                 <div
                   style={{
@@ -303,6 +371,38 @@ const handleUpdateTrip = async (tripData) => {
                     marginTop: "20px",
                   }}
                 >
+
+                 <button
+  onClick={() => handleFavorite(trip._id)}
+  style={{
+    background: "transparent",
+    border: "none",
+    cursor: "pointer",
+    fontSize: "28px",
+  }}
+>
+  {trip.favorite ? (
+    <FaHeart color="red" />
+  ) : (
+    <FaRegHeart color="white" />
+  )}
+</button>
+
+                  <button
+  onClick={() => navigate(`/trip/${trip._id}`)}
+  style={{
+    flex: 1,
+    background: "#2563eb",
+    color: "#fff",
+    border: "none",
+    padding: "10px",
+    borderRadius: "8px",
+    cursor: "pointer",
+  }}
+>
+  View
+</button>
+
                   <button
                   onClick={() => handleEditTrip(trip)}
                     style={{

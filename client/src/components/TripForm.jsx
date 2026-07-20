@@ -1,34 +1,31 @@
 import { useState, useEffect } from "react";
 
-function TripForm({
-  onAddTrip,
-  onUpdateTrip,
-  editingTrip,
-}) {
+function TripForm({ onAddTrip, onUpdateTrip, editingTrip }) {
   const [formData, setFormData] = useState({
-  title: "",
-  destination: "",
-  startDate: "",
-  endDate: "",
-  budget: "",
-  description: "",
-  rating: 1,
-});
+    title: "",
+    destination: "",
+    startDate: "",
+    endDate: "",
+    budget: "",
+    description: "",
+    rating: 1,
+  });
+
+  const [image, setImage] = useState(null);
 
   useEffect(() => {
-  if (editingTrip) {
-    setFormData({
-      title: editingTrip.title,
-      destination: editingTrip.destination,
-      startDate: editingTrip.startDate.split("T")[0],
-      endDate: editingTrip.endDate.split("T")[0],
-      budget: editingTrip.budget,
-      description: editingTrip.description || "",
-      rating: editingTrip.rating || 1,
-    });
-  }
-}, [editingTrip]);
-
+    if (editingTrip) {
+      setFormData({
+        title: editingTrip.title,
+        destination: editingTrip.destination,
+        startDate: editingTrip.startDate.split("T")[0],
+        endDate: editingTrip.endDate.split("T")[0],
+        budget: editingTrip.budget,
+        description: editingTrip.description,
+        rating: editingTrip.rating,
+      });
+    }
+  }, [editingTrip]);
 
   const handleChange = (e) => {
     setFormData({
@@ -37,25 +34,42 @@ function TripForm({
     });
   };
 
- const handleSubmit = (e) => {
-  e.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  if (editingTrip) {
-    onUpdateTrip(formData);
-  } else {
-    onAddTrip(formData);
-  }
+    const data = new FormData();
 
- setFormData({
-  title: "",
-  destination: "",
-  startDate: "",
-  endDate: "",
-  budget: "",
-  description: "",
-  rating: 1,
-});
-};
+    data.append("title", formData.title);
+    data.append("destination", formData.destination);
+    data.append("startDate", formData.startDate);
+    data.append("endDate", formData.endDate);
+    data.append("budget", formData.budget);
+    data.append("description", formData.description);
+    data.append("rating", formData.rating);
+
+    if (image) {
+      data.append("image", image);
+    }
+
+    if (editingTrip) {
+      onUpdateTrip(data);
+    } else {
+      onAddTrip(data);
+    }
+
+    setFormData({
+      title: "",
+      destination: "",
+      startDate: "",
+      endDate: "",
+      budget: "",
+      description: "",
+      rating: 1,
+    });
+
+    setImage(null);
+  };
+
   return (
     <div
       style={{
@@ -66,7 +80,7 @@ function TripForm({
         marginBottom: "30px",
       }}
     >
-      <h2>Add New Trip</h2>
+      <h2>{editingTrip ? "Edit Trip" : "Add New Trip"}</h2>
 
       <form onSubmit={handleSubmit}>
 
@@ -124,28 +138,36 @@ function TripForm({
         <br /><br />
 
         <textarea
-  name="description"
-  placeholder="Trip Description"
-  value={formData.description}
-  onChange={handleChange}
-  rows="4"
-  required
-/>
+          name="description"
+          placeholder="Trip Description"
+          value={formData.description}
+          onChange={handleChange}
+          rows="4"
+          required
+        />
 
-<br /><br />
+        <br /><br />
 
-<select
-  name="rating"
-  value={formData.rating}
-  onChange={handleChange}
-  required
->
-  <option value="1">⭐ 1</option>
-  <option value="2">⭐⭐ 2</option>
-  <option value="3">⭐⭐⭐ 3</option>
-  <option value="4">⭐⭐⭐⭐ 4</option>
-  <option value="5">⭐⭐⭐⭐⭐ 5</option>
-</select>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setImage(e.target.files[0])}
+        />
+
+        <br /><br />
+
+        <select
+          name="rating"
+          value={formData.rating}
+          onChange={handleChange}
+          required
+        >
+          <option value="1">⭐ 1</option>
+          <option value="2">⭐⭐ 2</option>
+          <option value="3">⭐⭐⭐ 3</option>
+          <option value="4">⭐⭐⭐⭐ 4</option>
+          <option value="5">⭐⭐⭐⭐⭐ 5</option>
+        </select>
 
         <br /><br />
 
@@ -160,7 +182,7 @@ function TripForm({
             cursor: "pointer",
           }}
         >
-          Save Trip
+          {editingTrip ? "Update Trip" : "Save Trip"}
         </button>
 
       </form>

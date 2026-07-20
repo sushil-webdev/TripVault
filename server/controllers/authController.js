@@ -21,14 +21,22 @@ exports.registerUser = async (req, res) => {
     const newUser = new User({
       name,
       email,
-      password: hashedPassword
+      password: hashedPassword,
     });
 
     await newUser.save();
 
-    res.status(201).json({ message: "User registered successfully" });
+    console.log("✅ User Registered:", newUser.email);
+
+    res.status(201).json({
+      message: "User registered successfully",
+    });
   } catch (error) {
-    res.status(500).json({ message: "Server error", error: error.message });
+    console.error(error);
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
@@ -37,25 +45,55 @@ exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
+    console.log("\n========== LOGIN REQUEST ==========");
+    console.log("📧 Email Entered:", email);
+
     // Check if user exists
     const user = await User.findOne({ email });
+
     if (!user) {
-      return res.status(400).json({ message: "Invalid credentials" });
+      console.log("❌ User NOT Found");
+      return res.status(400).json({
+        message: "Invalid credentials",
+      });
     }
+
+    console.log("✅ User Found");
+    console.log("Stored Hash:", user.password);
 
     // Match password
     const isMatch = await bcrypt.compare(password, user.password);
+
+    console.log("Password Entered:", password);
+    console.log("Password Match:", isMatch);
+
     if (!isMatch) {
-      return res.status(400).json({ message: "Invalid credentials" });
+      console.log("❌ Password Incorrect");
+      return res.status(400).json({
+        message: "Invalid credentials",
+      });
     }
 
-    // Create JWT token
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "1h",
-    });
+    console.log("✅ Login Successful");
 
-    res.json({ message: "Login successful", token });
+    // Create JWT token
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1h",
+      }
+    );
+
+    res.json({
+      message: "Login successful",
+      token,
+    });
   } catch (error) {
-    res.status(500).json({ message: "Server error", error: error.message });
+    console.error(error);
+    res.status(500).json({
+      message: "Server error",
+      error: error.message,
+    });
   }
 };

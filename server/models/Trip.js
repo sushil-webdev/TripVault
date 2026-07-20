@@ -30,7 +30,7 @@ const tripSchema = new mongoose.Schema(
       required: true,
     },
 
-    budget: {
+   budget: {
   type: Number,
   default: 0,
 },
@@ -45,6 +45,16 @@ rating: {
   min: 1,
   max: 5,
   default: 1,
+},
+
+favorite: {
+  type: Boolean,
+  default: false,
+},
+
+image: {
+  type: String,
+  default: "",
 },
   },
   {
