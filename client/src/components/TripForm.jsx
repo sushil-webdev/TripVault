@@ -1,4 +1,11 @@
+import "../styles/TripForm.css";
+
+
 import { useState, useEffect } from "react";
+
+import { FaPlus } from "react-icons/fa";
+
+import { FaCloudUploadAlt } from "react-icons/fa";
 
 function TripForm({ onAddTrip, onUpdateTrip, editingTrip }) {
   const [formData, setFormData] = useState({
@@ -80,108 +87,175 @@ function TripForm({ onAddTrip, onUpdateTrip, editingTrip }) {
         marginBottom: "30px",
       }}
     >
-      <h2>{editingTrip ? "Edit Trip" : "Add New Trip"}</h2>
 
-      <form onSubmit={handleSubmit}>
+      {/* fisrt line of the page */}
 
-        <input
-          type="text"
-          name="title"
-          placeholder="Trip Title"
-          value={formData.title}
-          onChange={handleChange}
-          required
-        />
+     <div className="form-header">
 
-        <br /><br />
+  <div className="form-header-left">
 
-        <input
-          type="text"
-          name="destination"
-          placeholder="Destination"
-          value={formData.destination}
-          onChange={handleChange}
-          required
-        />
+    <div className="form-icon">
+      ➕
+    </div>
 
-        <br /><br />
+    <div>
+       <h2>
+      {editingTrip ? "Edit Trip" : "Add New Trip"}
+    </h2>
+      
+      
 
-        <input
-          type="date"
-          name="startDate"
-          value={formData.startDate}
-          onChange={handleChange}
-          required
-        />
+      <p>
+        Fill in the details of your journey
+      </p>
+    </div>
 
-        <br /><br />
+  </div>
 
-        <input
-          type="date"
-          name="endDate"
-          value={formData.endDate}
-          onChange={handleChange}
-          required
-        />
+</div>
 
-        <br /><br />
+      <form onSubmit={handleSubmit} className="trip-form">
 
-        <input
-          type="number"
-          name="budget"
-          placeholder="Budget"
-          value={formData.budget}
-          onChange={handleChange}
-          required
-        />
+        <div className="form-group">
+          <label>Trip Title</label>
 
-        <br /><br />
+            <input
+              type="text"
+              name="title"
+              placeholder="Enter Trip Title"
+              value={formData.title}
+              onChange={handleChange}
+              required
+                />
+               </div>
 
-        <textarea
-          name="description"
-          placeholder="Trip Description"
-          value={formData.description}
-          onChange={handleChange}
-          rows="4"
-          required
-        />
+              <div className="form-group">
+                 <label>Destination</label>
 
-        <br /><br />
+                      <input
+                       type="text"
+                       name="destination"
+                       placeholder="Enter Destination"
+                       value={formData.destination}
+                       onChange={handleChange}
+                       required
+                        />
+                       </div>
 
-        <input
-          type="file"
-          accept="image/*"
-          onChange={(e) => setImage(e.target.files[0])}
-        />
+                   <div className="form-row">
 
-        <br /><br />
+                     <div className="form-group">
+                        <label>Start Date</label>
 
-        <select
-          name="rating"
-          value={formData.rating}
-          onChange={handleChange}
-          required
-        >
-          <option value="1">⭐ 1</option>
-          <option value="2">⭐⭐ 2</option>
-          <option value="3">⭐⭐⭐ 3</option>
-          <option value="4">⭐⭐⭐⭐ 4</option>
-          <option value="5">⭐⭐⭐⭐⭐ 5</option>
-        </select>
+                         <input
+                           type="date"
+                           name="startDate"
+                           value={formData.startDate}
+                           onChange={handleChange}
+                           required
+                           />
+                           </div>
 
-        <br /><br />
+                           <div className="form-group">
+                             <label>End Date</label>
 
-        <button
-          type="submit"
-          style={{
-            background: "#2563eb",
-            color: "#fff",
-            border: "none",
-            padding: "12px 20px",
-            borderRadius: "8px",
-            cursor: "pointer",
-          }}
-        >
+                              <input
+                                type="date"
+                                name="endDate"
+                                value={formData.endDate}
+                                onChange={handleChange}
+                                required
+                                 />
+                                </div>
+
+                            </div>
+
+                          <div className="form-group">
+                             <label>Budget (₹)</label>
+
+                                   <input
+                                      type="number"
+                                      name="budget"
+                                      placeholder="Enter Budget"
+                                      value={formData.budget}
+                                      onChange={handleChange}
+                                      required
+                                       />
+                                     </div>
+
+                           <div className="form-group">
+                             <label>Description</label>
+
+                               <textarea
+                                 name="description"
+                                 placeholder="Write about your trip..."
+                                 value={formData.description}
+                                 onChange={handleChange}
+                                 rows="5"
+                                 required
+                                 />
+                                 </div>
+
+                             <div className="form-group">
+
+  <label>Trip Image</label>
+
+  <label className="upload-box">
+
+    <div className="upload-left">
+
+      <div className="upload-icon">
+        <FaCloudUploadAlt />
+      </div>
+
+      <div>
+
+        <h4>
+          {image ? image.name : "Choose an image"}
+        </h4>
+
+        <p>JPG, PNG or WEBP (Max 5MB)</p>
+
+      </div>
+
+    </div>
+
+    <span className="upload-btn">
+      Choose File
+    </span>
+
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e)=>setImage(e.target.files[0])}
+      hidden
+    />
+
+  </label>
+
+</div>
+
+                              <div className="form-group">
+                                   <label>Trip Rating</label>
+
+                                  <select
+                                     name="rating"
+                                     value={formData.rating}
+                                     onChange={handleChange}
+                                     required
+                                      >
+                                     <option value="1">⭐ 1 Star</option>
+                                     <option value="2">⭐⭐ 2 Stars</option>
+                                     <option value="3">⭐⭐⭐ 3 Stars</option>
+                                     <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                                     <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                                     </select>
+                                   </div>
+
+       <button
+  type="submit"
+  className="submit-btn"
+>   
           {editingTrip ? "Update Trip" : "Save Trip"}
         </button>
 

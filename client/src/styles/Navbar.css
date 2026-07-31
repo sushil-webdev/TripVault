@@ -1,0 +1,95 @@
+.navbar{
+    height:75px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    color:white;
+    box-shadow:0 10px 30px rgba(37,99,235,.25);
+}
+
+.navbar-logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo-icon{
+    font-size:32px;
+}
+
+.navbar-logo h2{
+    margin:0;
+    font-size:26px;
+}
+
+.navbar-logo span{
+    font-size:13px;
+    opacity:.8;
+}
+
+.navbar-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.notification-btn{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    background:rgba(255,255,255,.18);
+    color:white;
+    font-size:18px;
+}
+
+.user-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:white;
+    color:#2563eb;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.user-info h4{
+    margin:0;
+    font-size:15px;
+}
+
+.user-info p{
+    margin:0;
+    font-size:12px;
+    opacity:.8;
+}
+
+.logout-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    background:#ef4444;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+    transform:translateY(-2px);
+}

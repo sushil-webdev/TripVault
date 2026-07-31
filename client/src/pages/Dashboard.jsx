@@ -163,6 +163,16 @@ setTrips([...response.data]);
     }
   }, []);
 
+  useEffect(() => {
+  if (showForm) {
+    document.body.classList.add("modal-open");
+  } else {
+    document.body.classList.remove("modal-open");
+  }
+
+  return () => document.body.classList.remove("modal-open");
+}, [showForm]);
+
   return (
     <>
       <Navbar />
@@ -182,29 +192,45 @@ setTrips([...response.data]);
 )}
       <div className="dashboard">
 
-        <div className="hero">
+       <div className="hero">
 
-         <div style={{ flex: 1 }}>
-  <h1>🧳 My Trips</h1>
-  <p>Manage all your travel plans in one place.</p>
+  <div className="hero-left">
 
-  <input
-    className="search"
-    type="text"
-    placeholder="🔍 Search by Title or Destination..."
-    value={search}
-    onChange={(e) => setSearch(e.target.value)}
-     
-  />
+    <span className="hero-tag">
+      ✈️ Welcome Back
+    </span>
+
+    <h1>Trip Dashboard</h1>
+
+    <p>
+      Plan, manage and organize all your trips from one beautiful dashboard.
+    </p>
+
+    <div className="hero-search">
+
+      <input
+        type="text"
+        placeholder="🔍 Search by title or destination..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+    </div>
+
+  </div>
+
+  <div className="hero-right">
+
+    <button
+      className="addBtn"
+      onClick={() => setShowForm(!showForm)}
+    >
+      {showForm ? "✖ Close Form" : "+ Add New Trip"}
+    </button>
+
+  </div>
+
 </div>
-
-<button
-  onClick={() => setShowForm(!showForm)}
-   className="addBtn"
->
-  {showForm ? "Close Form" : "+ Add Trip"}
-</button>
-        </div>
 
                {showForm && (
   <div className="modal-overlay">
@@ -229,53 +255,27 @@ setTrips([...response.data]);
     </div>
   </div>
 )}
+ 
+  <div className="stats-grid">
 
-                    <div
-  style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-    gap: "20px",
-    marginBottom: "30px",
-  }}
->
-  <div
-    style={{
-      background: "#2563eb",
-      color: "#fff",
-      padding: "20px",
-      borderRadius: "15px",
-      textAlign: "center",
-    }}
-  >
-    <h3>Total Trips</h3>
-    <h1>{totalTrips}</h1>
+  <div className="stat-card blue">
+    <h4>Total Trips</h4>
+    <h2>{totalTrips}</h2>
+    <span>Trips Planned</span>
   </div>
 
-  <div
-    style={{
-      background: "#16a34a",
-      color: "#fff",
-      padding: "20px",
-      borderRadius: "15px",
-      textAlign: "center",
-    }}
-  >
-    <h3>Total Budget</h3>
-    <h1>₹ {totalBudget.toLocaleString("en-IN")}</h1>
+  <div className="stat-card green">
+    <h4>Total Budget</h4>
+    <h2>₹ {totalBudget.toLocaleString("en-IN")}</h2>
+    <span>Total Expense</span>
   </div>
 
-  <div
-    style={{
-      background: "#f59e0b",
-      color: "#fff",
-      padding: "20px",
-      borderRadius: "15px",
-      textAlign: "center",
-    }}
-  >
-    <h3>Destinations</h3>
-    <h1>{totalDestinations}</h1>
+  <div className="stat-card orange">
+    <h4>Destinations</h4>
+    <h2>{totalDestinations}</h2>
+    <span>Unique Places</span>
   </div>
+
 </div>
 <BudgetChart trips={trips} />
 
@@ -318,7 +318,20 @@ setTrips([...response.data]);
 
    
     
-                <h2>{trip.title}</h2>
+                <div className="trip-header">
+
+  <div>
+    <h2>{trip.title}</h2>
+    <span className="trip-location">
+      📍 {trip.destination}
+    </span>
+  </div>
+
+  <div className="trip-rating">
+    {"⭐".repeat(Number(trip.rating))}
+  </div>
+
+</div>
 
                 {trip.image && (
   <img
@@ -335,9 +348,7 @@ setTrips([...response.data]);
   />
 )}
 
-                <p>
-                  <strong>📍 Destination:</strong> {trip.destination}
-                </p>
+               
 
                 <p>
                   <strong>💰 Budget:</strong> ₹{trip.budget}
@@ -357,11 +368,7 @@ setTrips([...response.data]);
                  <strong>📝 Description:</strong> {trip.description}
                </p>
 
-               <p>
-                 
-  <strong>⭐ Rating:</strong>{" "}
-  {"⭐".repeat(Number(trip.rating))}
-</p>
+               
                 
 
                 <div
@@ -390,45 +397,21 @@ setTrips([...response.data]);
 
                   <button
   onClick={() => navigate(`/trip/${trip._id}`)}
-  style={{
-    flex: 1,
-    background: "#2563eb",
-    color: "#fff",
-    border: "none",
-    padding: "10px",
-    borderRadius: "8px",
-    cursor: "pointer",
-  }}
+  className="view-btn"
 >
   View
 </button>
 
                   <button
                   onClick={() => handleEditTrip(trip)}
-                    style={{
-                      flex: 1,
-                      background: "#f59e0b",
-                      color: "#fff",
-                      border: "none",
-                      padding: "10px",
-                      borderRadius: "8px",
-                      cursor: "pointer",
-                    }}
+                     className="edit-btn"
                   >
                     Edit
                   </button>
 
                   <button
                   onClick={() => handleDeleteTrip(trip._id)}
-                    style={{
-                      flex: 1,
-                      background: "#ef4444",
-                      color: "#fff",
-                      border: "none",
-                      padding: "10px",
-                      borderRadius: "8px",
-                      cursor: "pointer",
-                    }}
+                    className="delete-btn"
                   >
                     Delete
                   </button>
