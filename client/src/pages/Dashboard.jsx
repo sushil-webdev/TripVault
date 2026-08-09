@@ -1,4 +1,4 @@
-import "../styles/dashboard.css";
+import "../styles/Dashboard.css";
 import { toast } from "react-toastify";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
